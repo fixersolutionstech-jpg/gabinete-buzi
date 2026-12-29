@@ -16,6 +16,8 @@ export function ficticia(momento, reg) {
     : ['mau', 'Sem água', rega === 'reserva' ? 'Bomba 2 autorizada. À espera de confirmação no local.' : rega === 'peca' ? 'Peça autorizada. Sem água até à reparação, amanhã.' : rega === 'nao' ? 'Nada autorizado. Falta uma alternativa para regar.' : 'A bomba 1 avariou às 09:40. Falta a sua decisão.'];
   return {
     ficticio: true, hora: fim ? '18:00' : '14:20', momento,
+    caso: { titulo: 'Avaria na rega em Inhamita', local: 'Inhamita', aberto: !voltou, area: '7,5 ha, parcela 1', quem: 'Isac, oficina', desde: '09:40', retoma: voltou ? '16:10' : null,
+      passos: [['Avaria', '09:40'], ['Atribuída', '09:50'], ['Decisão', rega ? 'Tomada' : null], ['Retoma', voltou ? '16:10' : null], ['Confirmada', voltou ? '16:20' : null]] },
     semAgua: voltou ? 0 : HA, semAguaDesde: '09:40', gradado: grad,
     parcelas: [
       { n: 1, fases: [1, 1, 1, voltou ? 1 : 0], ha: HA, estado: p1[0], curto: p1[1], texto: p1[2], quem: 'Isac, oficina' },

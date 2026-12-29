@@ -1,5 +1,5 @@
 // Rede primeiro; sem rede, usa a última cópia. Satélite e meteorologia (outros endereços) não passam por aqui.
-const CACHE = 'coordenador-0.3', F = ['./', './manifest.json', './estilo.css', './app.js', './config.js', './dados.js', './tempo.js', './beatriz.js', './cenas.js', './satelite.js', './icone-192.png', './icone-180.png', './icone-512.png', './img/cor_2026-12-20.jpg', './img/cor_2026-11-20.jpg', './img/vigor_2026-12-20.png', './img/vigor_2026-11-20.png'];
+const CACHE = 'coordenador-0.3.1', F = ['./', './manifest.json', './estilo.css', './app.js', './config.js', './dados.js', './tempo.js', './beatriz.js', './cenas.js', './satelite.js', './icone-192.png', './icone-180.png', './icone-512.png', './img/cor_2026-12-20.jpg', './img/cor_2026-11-20.jpg', './img/vigor_2026-12-20.png', './img/vigor_2026-11-20.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(F))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('coordenador-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
